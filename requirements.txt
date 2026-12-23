@@ -1,0 +1,14 @@
+# Application dependencies for the Windows ComfyUI Python (3.12).
+# Keep ComfyUI's matching torch/torchaudio + CUDA build.
+aiohttp>=3.11,<4
+requests>=2.32,<3
+av>=14
+numpy>=1.26
+pillow>=10
+scipy>=1.12
+soundfile>=0.12
+pyloudnorm>=0.1.1
+opencv-python>=4.10
+imageio-ffmpeg>=0.6
+insightface>=0.7.3
+onnxruntime>=1.19

@@ -1,0 +1,3255 @@
+{
+  "id": "f87092e8-9a3b-5aa8-b131-6eb2cdd65ad0",
+  "revision": 0,
+  "last_node_id": 311,
+  "last_link_id": 52,
+  "nodes": [
+    {
+      "id": 101,
+      "order": 7,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        24,
+        105
+      ],
+      "size": [
+        432,
+        157
+      ],
+      "title": "画面  ·  输入一个镜头和环境声",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "type": "PrimitiveStringMultiline",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            23,
+            24,
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "雨后清晨，一艘红色折纸船在浅水里缓缓漂过，水面倒映着金色晨光。微距低机位，伴有轻柔的雨滴声。"
+      ],
+      "widgets_values_named": {
+        "value": "雨后清晨，一艘红色折纸船在浅水里缓缓漂过，水面倒映着金色晨光。微距低机位，伴有轻柔的雨滴声。"
+      }
+    },
+    {
+      "id": 106,
+      "order": 6,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        24,
+        570
+      ],
+      "size": [
+        432,
+        74
+      ],
+      "title": "成片时长  ·  秒  /  建议先用 4 秒",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "type": "PrimitiveFloat",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": [
+            20,
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "widgets_values": [
+        4.0
+      ],
+      "widgets_values_named": {
+        "value": 4.0
+      }
+    },
+    {
+      "id": 6,
+      "order": 4,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        24,
+        713
+      ],
+      "size": [
+        432,
+        104
+      ],
+      "title": "随机种子  ·  换一个数，重拍一遍",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "type": "RandomNoise",
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "noise_seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        4090,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 4090,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 110,
+      "order": 39,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        24,
+        892
+      ],
+      "size": [
+        432,
+        476
+      ],
+      "title": "使用说明  /  全程本地",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "轻舟    /    本地有声短片\n\n1    启动 Ollama，在上方分别写画面和旁白。\n      画面框只写场景、动作、运镜与环境声。\n      中文由 Qwen3-VL 处理，纯英文直接使用。\n\n2    初次建议 4 秒，配 10 至 13 个汉字。\n      调整随机种子可重拍。旁白留空时使用原声。\n\n3    按 Ctrl + Enter 运行。请一次生成一条。\n      按句号键查看整张画布，最后一列可看成片。\n\n画面由 H3 生成，SeedVR2 负责放大与增强。\n第六列可调旁白语速和环境声大小。"
+      ]
+    },
+    {
+      "id": 102,
+      "order": 8,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        559,
+        105
+      ],
+      "size": [
+        394,
+        192
+      ],
+      "title": "连接本机 Ollama  ·  用完释放显存",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "OllamaConnectivityV2",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "url"
+          }
+        },
+        {
+          "name": "model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model"
+          }
+        },
+        {
+          "name": "keep_alive",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "keep_alive"
+          }
+        },
+        {
+          "name": "keep_alive_unit",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_alive_unit"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "connection",
+          "type": "OLLAMA_CONNECTIVITY",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OllamaConnectivityV2"
+      },
+      "widgets_values": [
+        "http://127.0.0.1:11434",
+        "qwen3-vl:8b-instruct",
+        0,
+        "minutes",
+        null
+      ],
+      "widgets_values_named": {
+        "url": "http://127.0.0.1:11434",
+        "model": "qwen3-vl:8b-instruct",
+        "keep_alive": 0,
+        "keep_alive_unit": "minutes"
+      }
+    },
+    {
+      "id": 103,
+      "order": 15,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        559,
+        389
+      ],
+      "size": [
+        394,
+        452
+      ],
+      "title": "Qwen3-VL  ·  把中文写成英文镜头描述",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "OllamaGenerateV2",
+      "inputs": [
+        {
+          "name": "connectivity",
+          "type": "OLLAMA_CONNECTIVITY",
+          "link": 22,
+          "shape": 7
+        },
+        {
+          "name": "options",
+          "type": "OLLAMA_OPTIONS",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "context",
+          "type": "OLLAMA_CONTEXT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "meta",
+          "type": "OLLAMA_META",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "system",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "system"
+          }
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 23,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "think",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "think"
+          }
+        },
+        {
+          "name": "keep_context",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "keep_context"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            27
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "context",
+          "type": "OLLAMA_CONTEXT",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "meta",
+          "type": "OLLAMA_META",
+          "slot_index": 3,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OllamaGenerateV2"
+      },
+      "widgets_values": [
+        "你是视频摄影师。将用户创意写成一个连续镜头的英文视频提示词，用 55 到 80 个英文单词描述主体、环境、动作、光线、机位和环境声。忠实于原文，不添加其他主体。如有明确的台词则逐字保留原语言，否则不要添加对白、解说或音乐。只输出英文提示词正文。",
+        "",
+        false,
+        false,
+        "text"
+      ],
+      "widgets_values_named": {
+        "system": "你是视频摄影师。将用户创意写成一个连续镜头的英文视频提示词，用 55 到 80 个英文单词描述主体、环境、动作、光线、机位和环境声。忠实于原文，不添加其他主体。如有明确的台词则逐字保留原语言，否则不要添加对白、解说或音乐。只输出英文提示词正文。",
+        "prompt": "",
+        "think": false,
+        "keep_context": false,
+        "format": "text"
+      }
+    },
+    {
+      "id": 104,
+      "order": 14,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        559,
+        933
+      ],
+      "size": [
+        394,
+        236
+      ],
+      "title": "识别中文",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "RegexMatch",
+      "inputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "link": 24,
+          "widget": {
+            "name": "string"
+          }
+        },
+        {
+          "name": "regex_pattern",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "regex_pattern"
+          }
+        },
+        {
+          "name": "case_insensitive",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "case_insensitive"
+          }
+        },
+        {
+          "name": "multiline",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "multiline"
+          }
+        },
+        {
+          "name": "dotall",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "dotall"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "matches",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RegexMatch"
+      },
+      "widgets_values": [
+        "",
+        "[㐀-䶿一-鿿]",
+        false,
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "string": "",
+        "regex_pattern": "[㐀-䶿一-鿿]",
+        "case_insensitive": false,
+        "multiline": false,
+        "dotall": false
+      }
+    },
+    {
+      "id": 105,
+      "order": 16,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        559,
+        1255
+      ],
+      "size": [
+        394,
+        116
+      ],
+      "title": "英文直通  ·  中文使用 Qwen",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "ComfySwitchNode",
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "STRING",
+          "link": 26,
+          "shape": 7
+        },
+        {
+          "name": "on_true",
+          "type": "STRING",
+          "link": 27,
+          "shape": 7
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 25,
+          "widget": {
+            "name": "switch"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 1,
+      "order": 0,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1056,
+        105
+      ],
+      "size": [
+        426,
+        108
+      ],
+      "title": "视频模型  ·  H3 八步融合版",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "type": "UNETLoader",
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "unet_name"
+          }
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "weight_dtype"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5,
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_fused_refdelta_r1024_turbo8_mystic07_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_fused_refdelta_r1024_turbo8_mystic07_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "order": 1,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1056,
+        325
+      ],
+      "size": [
+        426,
+        150
+      ],
+      "title": "文字编码器  ·  Qwen3-VL 32B",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "type": "CLIPLoader",
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "clip_name"
+          }
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "type"
+          }
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_h3_ultra_uncensored_heretic_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_h3_ultra_uncensored_heretic_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "order": 2,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1056,
+        585
+      ],
+      "size": [
+        426,
+        90
+      ],
+      "title": "画面解码模型",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "type": "VAELoader",
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            2,
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "order": 3,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1056,
+        786
+      ],
+      "size": [
+        426,
+        90
+      ],
+      "title": "声音解码模型",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "type": "VAELoader",
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 107,
+      "order": 13,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1056,
+        1090
+      ],
+      "size": [
+        426,
+        236
+      ],
+      "title": "自动计算帧数  ·  24 帧 / 秒",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "type": "ComfyMathExpression",
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 28,
+          "label": "a"
+        },
+        {
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "expression",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "expression"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ],
+      "widgets_values_named": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      }
+    },
+    {
+      "id": 5,
+      "order": 17,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1585,
+        105
+      ],
+      "size": [
+        386,
+        382
+      ],
+      "title": "文生视频  ·  可选连接首帧和尾帧",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "type": "MiniMaxH3ImageToVideo",
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        },
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": 4,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo"
+      },
+      "widgets_values": [
+        "",
+        768,
+        448,
+        107
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 768,
+        "height": 448,
+        "length": 107
+      }
+    },
+    {
+      "id": 7,
+      "order": 18,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1585,
+        586
+      ],
+      "size": [
+        386,
+        83
+      ],
+      "title": "文本引导",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "type": "BasicGuider",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 8,
+      "order": 5,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1585,
+        760
+      ],
+      "size": [
+        386,
+        88
+      ],
+      "title": "采样算法",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "type": "KSamplerSelect",
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": 9,
+      "order": 12,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1585,
+        939
+      ],
+      "size": [
+        386,
+        152
+      ],
+      "title": "八步噪声曲线",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "type": "BasicScheduler",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 10,
+      "order": 19,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        1585,
+        1186
+      ],
+      "size": [
+        386,
+        167
+      ],
+      "title": "同步生成画面与声音",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "type": "SamplerCustomAdvanced",
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 8
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 9
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 10
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 11
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            13,
+            15
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 11,
+      "order": 20,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        105
+      ],
+      "size": [
+        356,
+        194
+      ],
+      "title": "解码画面",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "VAEDecode",
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 108,
+      "order": 22,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        376
+      ],
+      "size": [
+        356,
+        169
+      ],
+      "title": "居中裁切  ·  16∶9",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "ImageCrop",
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCrop"
+      },
+      "widgets_values": [
+        768,
+        432,
+        0,
+        8
+      ],
+      "widgets_values_named": {
+        "width": 768,
+        "height": 432,
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "id": 12,
+      "order": 21,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        622
+      ],
+      "size": [
+        356,
+        76
+      ],
+      "title": "解码环境声与对白",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "VAEDecodeAudio",
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 112,
+      "order": 23,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        775
+      ],
+      "size": [
+        356,
+        88
+      ],
+      "title": "原声音量  ·  保持 0 dB 即可",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "AudioAdjustVolume",
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 30
+        },
+        {
+          "name": "volume",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "volume"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "volume": 0
+      }
+    },
+    {
+      "id": 13,
+      "order": 24,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        940
+      ],
+      "size": [
+        356,
+        192
+      ],
+      "title": "合成有声视频  ·  24 帧 / 秒",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "CreateVideo",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 18,
+          "shape": 7
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bit_depth"
+          }
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "color_space"
+          }
+        },
+        {
+          "name": "chroma_subsampling",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "chroma_subsampling"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 14,
+      "order": 25,
+      "mode": 0,
+      "flags": {},
+      "pos": [
+        2074,
+        1210
+      ],
+      "size": [
+        356,
+        156
+      ],
+      "title": "按秒裁切  ·  保留同步音轨",
+      "color": "#254568",
+      "bgcolor": "#1A3048",
+      "type": "Video Slice",
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 19
+        },
+        {
+          "name": "start_time",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_time"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "link": 20,
+          "widget": {
+            "name": "duration"
+          }
+        },
+        {
+          "name": "strict_duration",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "strict_duration"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        4.0,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0.0,
+        "duration": 4.0,
+        "strict_duration": false
+      }
+    },
+    {
+      "id": 15,
+      "order": 38,
+      "mode": 0,
+      "flags": {},
+      "title": "预览与保存  ·  H.264 / AAC",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        4000,
+        402
+      ],
+      "size": [
+        532,
+        583
+      ],
+      "type": "SaveVideo",
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "Qingzhou/H3_1080p",
+        "mp4",
+        "h264",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Qingzhou/H3_1080p",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 111,
+      "order": 40,
+      "mode": 0,
+      "flags": {},
+      "title": "文件位置",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        4000,
+        1080
+      ],
+      "size": [
+        532,
+        266
+      ],
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "输出到 ComfyUI 的 output 文件夹\n\nQingzhou/H3_1080p_00001_.mp4\n\n序号自动递增。视频分辨率为 1920 × 1080，\n画面比例为 16∶9，帧率为 24 帧 / 秒。"
+      ]
+    },
+    {
+      "id": 202,
+      "order": 9,
+      "mode": 0,
+      "flags": {},
+      "title": "旁白  ·  写中文台词，留空保留原声",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        24,
+        331
+      ],
+      "size": [
+        432,
+        157
+      ],
+      "type": "PrimitiveStringMultiline",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "一叶纸船，载着晨光出发了。"
+      ],
+      "widgets_values_named": {
+        "value": "一叶纸船，载着晨光出发了。"
+      }
+    },
+    {
+      "id": 201,
+      "order": 26,
+      "mode": 0,
+      "flags": {},
+      "title": "读取定长画面与原声",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        2533,
+        105
+      ],
+      "size": [
+        372,
+        150
+      ],
+      "type": "GetVideoComponents",
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            34
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            32
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "slot_index": 4,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 203,
+      "order": 27,
+      "mode": 0,
+      "flags": {},
+      "title": "GPT-SoVITS  ·  中文女声与环境声混合",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        2533,
+        360
+      ],
+      "size": [
+        372,
+        264
+      ],
+      "type": "QingzhouSovitsMix",
+      "inputs": [
+        {
+          "name": "ambience",
+          "type": "AUDIO",
+          "link": 32
+        },
+        {
+          "name": "narration",
+          "type": "STRING",
+          "link": 33,
+          "widget": {
+            "name": "narration"
+          }
+        },
+        {
+          "name": "speed",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "speed"
+          }
+        },
+        {
+          "name": "water_db",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "water_db"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "混合音轨",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            52
+          ]
+        },
+        {
+          "name": "单独旁白",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QingzhouSovitsMix"
+      },
+      "widgets_values": [
+        "",
+        1.0,
+        -34
+      ],
+      "widgets_values_named": {
+        "narration": "",
+        "speed": 1.0,
+        "water_db": -34
+      }
+    },
+    {
+      "id": 205,
+      "order": 41,
+      "mode": 0,
+      "flags": {},
+      "title": "旁白与混音指南",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        2533,
+        750
+      ],
+      "size": [
+        372,
+        490
+      ],
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "GPT-SoVITS   /   v2ProPlus\n\n使用本地合成的普通话女声作为音色参考。\n生成只在本机进行，不需要常驻语音服务器。\n\n语速 1.0 为常速。声音太慢可试 1.1。\n建议先写一句话，让画面和人声留一点间隔。\n台词过长时请缩短文案，或增加镜头秒数。\n\n环境声默认约为 −34 dBFS。\n想让水声更明显，可试 −30。\n想让旁白更突出，可试 −38。\n\n更换旁白时保留原来的画面描述与种子，\n方便 ComfyUI 复用已缓存的画面。"
+      ]
+    },
+    {
+      "id": 301,
+      "order": 28,
+      "mode": 0,
+      "flags": {},
+      "title": "放大至 1920 × 1080  ·  Lanczos",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "pos": [
+        3008,
+        105
+      ],
+      "size": [
+        386,
+        176
+      ],
+      "type": "ImageScale",
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 34
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            35,
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        1920,
+        1080,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 1920,
+        "height": 1080,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 303,
+      "order": 29,
+      "mode": 0,
+      "flags": {},
+      "title": "补齐画面和帧数",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "pos": [
+        3008,
+        385
+      ],
+      "size": [
+        386,
+        68
+      ],
+      "type": "SeedVR2Preprocess",
+      "inputs": [
+        {
+          "name": "resized_images",
+          "type": "IMAGE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Preprocess"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 302,
+      "order": 10,
+      "mode": 0,
+      "flags": {},
+      "title": "SeedVR2  ·  视频编解码模型",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "pos": [
+        3008,
+        547
+      ],
+      "size": [
+        386,
+        94
+      ],
+      "type": "VAELoader",
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            37,
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "seedvr2_ema_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 304,
+      "order": 30,
+      "mode": 0,
+      "flags": {},
+      "title": "分块编码画面",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "pos": [
+        3008,
+        753
+      ],
+      "size": [
+        386,
+        201
+      ],
+      "type": "VAEEncodeTiled",
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 36
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 37
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "tile_size"
+          }
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "overlap"
+          }
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "temporal_size"
+          }
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "temporal_overlap"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
+    },
+    {
+      "id": 305,
+      "order": 31,
+      "mode": 0,
+      "flags": {},
+      "title": "按时间分段  ·  每段 17 帧",
+      "color": "#4B395F",
+      "bgcolor": "#30263F",
+      "pos": [
+        3008,
+        1086
+      ],
+      "size": [
+        386,
+        170
+      ],
+      "type": "SeedVR2TemporalChunk",
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 38
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "temporal_overlap"
+          }
+        },
+        {
+          "name": "chunking_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "chunking_mode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            40,
+            44
+          ]
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalChunk"
+      },
+      "widgets_values": [
+        1,
+        "manual",
+        17
+      ],
+      "widgets_values_named": {
+        "temporal_overlap": 1,
+        "chunking_mode": "manual",
+        "chunking_mode.frames_per_chunk": 17
+      }
+    },
+    {
+      "id": 306,
+      "order": 11,
+      "mode": 0,
+      "flags": {},
+      "title": "SeedVR2  ·  3B INT8 超分模型",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        105
+      ],
+      "size": [
+        400,
+        116
+      ],
+      "type": "UNETLoader",
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "unet_name"
+          }
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "weight_dtype"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            39,
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "seedvr2_3b_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 307,
+      "order": 32,
+      "mode": 0,
+      "flags": {},
+      "title": "从原画面提取引导条件",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        295
+      ],
+      "size": [
+        400,
+        85
+      ],
+      "type": "SeedVR2Conditioning",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 39
+        },
+        {
+          "name": "vae_conditioning",
+          "type": "LATENT",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            42
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Conditioning"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 308,
+      "order": 33,
+      "mode": 0,
+      "flags": {},
+      "title": "逐段增强细节  ·  单步采样",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        460
+      ],
+      "size": [
+        400,
+        294
+      ],
+      "type": "KSampler",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 41
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 42
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 43
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 44
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler_name"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        4090,
+        "fixed",
+        1,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "widgets_values_named": {
+        "seed": 4090,
+        "control_after_generate": "fixed",
+        "steps": 1,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 309,
+      "order": 34,
+      "mode": 0,
+      "flags": {},
+      "title": "衔接相邻片段",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        830
+      ],
+      "size": [
+        400,
+        78
+      ],
+      "type": "SeedVR2TemporalMerge",
+      "inputs": [
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "link": 45
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalMerge"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 310,
+      "order": 35,
+      "mode": 0,
+      "flags": {},
+      "title": "分块解码高清画面",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        984
+      ],
+      "size": [
+        400,
+        193
+      ],
+      "type": "VAEDecodeTiled",
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 47
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 48
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "tile_size"
+          }
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "overlap"
+          }
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "temporal_size"
+          }
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "temporal_overlap"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
+    },
+    {
+      "id": 311,
+      "order": 36,
+      "mode": 0,
+      "flags": {},
+      "title": "移除补帧和边缘填充  ·  保留原时长",
+      "color": "#644524",
+      "bgcolor": "#3F301E",
+      "pos": [
+        3497,
+        1250
+      ],
+      "size": [
+        400,
+        121
+      ],
+      "type": "SeedVR2PostProcessing",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 49
+        },
+        {
+          "name": "original_resized_images",
+          "type": "IMAGE",
+          "link": 50
+        },
+        {
+          "name": "color_correction_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "color_correction_method"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            51
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2PostProcessing"
+      },
+      "widgets_values": [
+        "none"
+      ],
+      "widgets_values_named": {
+        "color_correction_method": "none"
+      }
+    },
+    {
+      "id": 204,
+      "order": 37,
+      "mode": 0,
+      "flags": {},
+      "title": "合成  ·  1080p / 24 帧每秒",
+      "color": "#174740",
+      "bgcolor": "#153330",
+      "pos": [
+        4000,
+        105
+      ],
+      "size": [
+        532,
+        205
+      ],
+      "type": "CreateVideo",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 52,
+          "shape": 7
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bit_depth"
+          }
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "color_space"
+          }
+        },
+        {
+          "name": "chroma_subsampling",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "chroma_subsampling"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      3,
+      0,
+      5,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      105,
+      0,
+      5,
+      4,
+      "STRING"
+    ],
+    [
+      4,
+      107,
+      1,
+      5,
+      7,
+      "INT"
+    ],
+    [
+      5,
+      1,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      5,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      1,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      6,
+      0,
+      10,
+      0,
+      "NOISE"
+    ],
+    [
+      9,
+      7,
+      0,
+      10,
+      1,
+      "GUIDER"
+    ],
+    [
+      10,
+      8,
+      0,
+      10,
+      2,
+      "SAMPLER"
+    ],
+    [
+      11,
+      9,
+      0,
+      10,
+      3,
+      "SIGMAS"
+    ],
+    [
+      12,
+      5,
+      1,
+      10,
+      4,
+      "LATENT"
+    ],
+    [
+      13,
+      10,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      3,
+      0,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      10,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      4,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      108,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      112,
+      0,
+      13,
+      1,
+      "AUDIO"
+    ],
+    [
+      19,
+      13,
+      0,
+      14,
+      0,
+      "VIDEO"
+    ],
+    [
+      20,
+      106,
+      0,
+      14,
+      2,
+      "FLOAT"
+    ],
+    [
+      21,
+      204,
+      0,
+      15,
+      0,
+      "VIDEO"
+    ],
+    [
+      22,
+      102,
+      0,
+      103,
+      0,
+      "OLLAMA_CONNECTIVITY"
+    ],
+    [
+      23,
+      101,
+      0,
+      103,
+      6,
+      "STRING"
+    ],
+    [
+      24,
+      101,
+      0,
+      104,
+      0,
+      "STRING"
+    ],
+    [
+      25,
+      104,
+      0,
+      105,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      26,
+      101,
+      0,
+      105,
+      0,
+      "STRING"
+    ],
+    [
+      27,
+      103,
+      0,
+      105,
+      1,
+      "STRING"
+    ],
+    [
+      28,
+      106,
+      0,
+      107,
+      0,
+      "FLOAT"
+    ],
+    [
+      29,
+      11,
+      0,
+      108,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      12,
+      0,
+      112,
+      0,
+      "AUDIO"
+    ],
+    [
+      31,
+      14,
+      0,
+      201,
+      0,
+      "VIDEO"
+    ],
+    [
+      32,
+      201,
+      1,
+      203,
+      0,
+      "AUDIO"
+    ],
+    [
+      33,
+      202,
+      0,
+      203,
+      1,
+      "STRING"
+    ],
+    [
+      34,
+      201,
+      0,
+      301,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      301,
+      0,
+      303,
+      0,
+      "IMAGE"
+    ],
+    [
+      36,
+      303,
+      0,
+      304,
+      0,
+      "IMAGE"
+    ],
+    [
+      37,
+      302,
+      0,
+      304,
+      1,
+      "VAE"
+    ],
+    [
+      38,
+      304,
+      0,
+      305,
+      0,
+      "LATENT"
+    ],
+    [
+      39,
+      306,
+      0,
+      307,
+      0,
+      "MODEL"
+    ],
+    [
+      40,
+      305,
+      0,
+      307,
+      1,
+      "LATENT"
+    ],
+    [
+      41,
+      306,
+      0,
+      308,
+      0,
+      "MODEL"
+    ],
+    [
+      42,
+      307,
+      0,
+      308,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      43,
+      307,
+      1,
+      308,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      44,
+      305,
+      0,
+      308,
+      3,
+      "LATENT"
+    ],
+    [
+      45,
+      308,
+      0,
+      309,
+      0,
+      "LATENT"
+    ],
+    [
+      46,
+      305,
+      1,
+      309,
+      1,
+      "INT"
+    ],
+    [
+      47,
+      309,
+      0,
+      310,
+      0,
+      "LATENT"
+    ],
+    [
+      48,
+      302,
+      0,
+      310,
+      1,
+      "VAE"
+    ],
+    [
+      49,
+      310,
+      0,
+      311,
+      0,
+      "IMAGE"
+    ],
+    [
+      50,
+      301,
+      0,
+      311,
+      1,
+      "IMAGE"
+    ],
+    [
+      51,
+      311,
+      0,
+      204,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      203,
+      0,
+      204,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   /   轻舟  ·  H3 有声短片",
+      "bounding": [
+        0,
+        0,
+        480,
+        1420
+      ],
+      "color": "#207E72",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   /   本地提示词",
+      "bounding": [
+        535,
+        0,
+        442,
+        1420
+      ],
+      "color": "#466DA0",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03   /   模型与帧数",
+      "bounding": [
+        1032,
+        0,
+        474,
+        1420
+      ],
+      "color": "#8968A8",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04   /   H3 八步采样",
+      "bounding": [
+        1561,
+        0,
+        434,
+        1420
+      ],
+      "color": "#B27B38",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05   /   原片与环境声",
+      "bounding": [
+        2050,
+        0,
+        404,
+        1420
+      ],
+      "color": "#466DA0",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "06   /   本地配音",
+      "bounding": [
+        2509,
+        0,
+        420,
+        1420
+      ],
+      "color": "#207E72",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "07   /   超分准备与分块",
+      "bounding": [
+        2984,
+        0,
+        434,
+        1420
+      ],
+      "color": "#8968A8",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "08   /   SeedVR2 画面增强",
+      "bounding": [
+        3473,
+        0,
+        448,
+        1420
+      ],
+      "color": "#B27B38",
+      "font_size": 25,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "09   /   高清成片",
+      "bounding": [
+        3976,
+        0,
+        580,
+        1420
+      ],
+      "color": "#207E72",
+      "font_size": 25,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "version": 0.4,
+  "extra": {
+    "ds": {
+      "scale": 1.0,
+      "offset": [
+        108,
+        120
+      ]
+    },
+    "frontendVersion": "1.62.3"
+  }
+}

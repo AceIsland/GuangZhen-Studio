@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光帧 · 本地视频工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#f7f5f0;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;--line:#35383d;--muted:#b1b5bc;--lime:#c6ef84;--orange:#ffbd7c}
+main{max-width:1300px;margin:auto;padding:0 34px 54px}header,footer,.row,nav,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid var(--line);margin-bottom:28px}h1,h2,p,h3{margin:0}h1{font-size:21px;letter-spacing:1px;display:flex;align-items:center;gap:12px}h1 span{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+h2{font-size:17px;font-weight:600;letter-spacing:.3px}h2 i{color:var(--lime);font:600 13px Consolas;margin-right:10px}
+small,.muted,label{font-size:13px;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lime)}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+section{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:24px;align-items:start}
+article,aside{min-width:0}aside{position:sticky;top:20px}.panel{background:#1b1e21;padding:21px 22px;border:1px solid #2d3034;border-radius:16px;margin-bottom:18px}
+button,input,select,textarea,a{font:inherit;color:inherit}button,select,a{cursor:pointer}input,select,textarea{border-radius:8px;border:1px solid #42454b;background:#121417;outline:none;color:#f6f7fa;padding:9px 11px;display:block;width:100%}
+textarea{resize:vertical;line-height:1.65;min-height:82px}input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+button,a{font-weight:600;border-radius:9px;text-decoration:none;padding:9px 14px;border:1px solid #43474d;background:#292d31;white-space:nowrap}button:disabled{opacity:.48;cursor:wait}
+button:hover:enabled,a:hover{border-color:#a6aeb6}button.primary{background:var(--lime);border-color:transparent;color:#16210b}
+button.primary:enabled:hover{background:#d5ff95}.link{color:var(--lime);padding:3px 6px;font-weight:500;font-size:13px;background:none;border:none}
+.link:hover:enabled{text-decoration:underline}.options{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin:14px 0 18px}label input,label select{margin-top:5px}
+#idea{margin-top:15px;min-height:110px}.line{border-top:1px solid var(--line);margin:18px 0}
+#cards>div{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#cards input.title{background:none;font-size:15px;border:none;font-weight:600;padding:4px 0}#cards textarea{margin:10px 0;font-size:14px;color:#e0e2e6;min-height:129px}
+#cards b{font:14px Consolas;color:var(--lime)}.remove{color:#d2b6ae}.toolbar{justify-content:start;flex-wrap:wrap}
+.stage{display:grid;place-items:center;background:#0b0d0e;border-radius:10px;overflow:hidden;margin:15px 0 12px}video{width:100%;display:block;max-height:43vh;min-height:160px}
+nav{gap:4px;padding:4px;background:#101214;border-radius:11px;margin:14px 0}nav button{width:50%;background:none;color:var(--muted);border:1px solid transparent;padding:10px 0;font-size:14px}
+nav button[aria-pressed=true]{color:var(--lime);background:#2b3525;border:1px solid #586a48}
+nav #meta[aria-pressed=true]{color:var(--orange);background:#3b3023;border-color:#785c40}
+.amber{color:var(--orange)}#run{width:100%;padding:13px;font-size:16px;margin-top:13px}#run.remote{background:var(--orange);color:#341d0f}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;font-size:13px;color:var(--lime)}#msg.err{color:#ffab97}
+#msg.work:before{content:"";display:inline-block;width:10px;height:10px;vertical-align:-2px;border:2px solid #49523b;border-top-color:var(--lime);animation:spin 1s linear infinite;border-radius:50%;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}#history{margin-top:12px}#dest{font-size:13px}#quick{flex-wrap:wrap}#quick a{font-size:12px;padding:5px 10px}
+footer{font-size:12px;color:#999fa9;padding-top:8px}#back{margin-top:10px}.nowrap{white-space:nowrap}.toolbar button{padding:7px 11px;font-size:13px}
+[hidden]{display:none!important}#current{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72%}#model{font-size:12px}
+@media(max-width:830px){main{padding:0 14px 36px}section{grid-template-columns:1fr;gap:0}aside{position:static}header{height:68px;margin-bottom:16px}h1 span{display:none}.panel{padding:16px}.row,footer{flex-wrap:wrap}.options{gap:7px}#cards .row{flex-wrap:nowrap}h2{font-size:16px}h1{font-size:18px}}
+.solo{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:18px;align-items:center}
+.solo img{display:block;width:100%;aspect-ratio:4/5;border-radius:10px;object-fit:contain;background:#151719}
+.solo h2{margin-bottom:5px}.solo input[type=file]{padding:6px;font-size:12px;margin:12px 0 6px}
+.solo input::file-selector-button{padding:6px 10px;border:0;border-radius:5px;color:#121812;background:#e4edd8;cursor:pointer}
+.solo .row{gap:10px;align-items:end;margin-top:10px}.solo input[type=number]{width:76px;padding:8px}
+.solo button{flex:1;padding:10px 6px}.solo small{display:block;font-size:12px}
+@media(max-width:600px){.solo{grid-template-columns:1fr}.solo img{max-width:166px;margin:auto}}
+#modes{padding:4px;margin:0 0 14px;background:#1b1e21;border:1px solid #2d3034;border-radius:13px}
+#modes button{flex:1;width:auto;font-weight:600}
+#modes button[aria-pressed=true]{background:#c6ef84;color:#14200d;border-color:#c6ef84}
+#sketchPanel .line{margin:16px 0}
+#sketchPanel h2 i{font-style:normal}
+#drop{display:grid;width:100%;grid-template-columns:110px 1fr;gap:18px;align-items:center;text-align:left;white-space:normal;background:#15181a;border:1px dashed #555d62;padding:12px;border-radius:13px;margin-top:12px}
+#drop:hover:enabled,#drop.over{border-color:var(--lime);background:#1e261f}
+#drop img{width:110px;height:132px;object-fit:contain;border-radius:7px;background:#101214}
+#drop span{min-width:0}#drop strong,#drop small{display:block}#drop strong{font-size:15px;margin-bottom:3px}
+#drop small{font-weight:400;overflow-wrap:anywhere}#fileName{color:var(--lime);margin-top:8px;font-size:12px}
+#shortIdea{margin:10px 0 4px;min-height:94px}#countIdea{font-variant-numeric:tabular-nums}
+#casting{margin:10px 0 0}#casting button{padding:7px 0;font-size:13px}
+#castNote{line-height:1.6}#castPlan{font-size:13px;margin-top:7px}
+#castPlan summary{cursor:pointer;color:var(--lime)}
+#castRows{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;max-height:160px;overflow:auto;padding:10px 0 0}
+#castRows b{font-size:12px;align-self:start;border-radius:4px;padding:0 6px;background:#423621;color:#ffda71}
+#castRows b[data-who=B]{color:#95e1ff;background:#213b46}
+#castRows b[data-who=AB]{color:var(--lime);background:#2b3525}
+#castRows span{overflow-wrap:anywhere}#castError{display:block;margin-top:5px}
+#countIdea{white-space:nowrap}#sketchPanel .row:has(#countIdea){align-items:start}
+.briefHelp{color:var(--muted);font-size:12px;line-height:1.8}.briefHelp summary{cursor:pointer;color:var(--lime);width:fit-content}
+.briefHelp p{margin:6px 0 0}
+.voicebox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(90px,.6fr);align-items:center;gap:12px;margin-top:12px}
+@media(min-width:831px) and (max-width:1110px){.voicebox{grid-template-columns:1fr 110px}.timbre{grid-column:1/-1}}
+#duration{font-size:14px;min-height:41px}
+.timbre{display:flex;gap:10px;align-items:center;background:#131719;border:1px solid var(--line);padding:8px 11px;border-radius:9px;line-height:1.5}
+.timbre svg{flex:none;color:var(--lime)}.timbre b{display:block;font-weight:600}.timbre small{font-size:12px}
+#accent{font-size:14px}#accentNote{margin-top:8px;line-height:1.6;display:block}
+#listen{font-size:12px;margin-left:auto;padding:4px 7px;line-height:1.6}
+#shortLines{margin:12px 0 0;border-left:2px solid #839a68;padding-left:12px;font-size:14px;line-height:1.95;white-space:pre-line;color:#ecefe9}
+#makeSketch{width:100%;font-size:16px;padding:12px;margin:15px 0 9px;display:flex;gap:10px;align-items:center;justify-content:center}
+.localNote{display:block;font-size:12px;text-align:center;color:var(--muted)}
+#statusBox{padding:13px 17px;margin-bottom:14px}
+#msg{margin:0}#progress{display:flex;gap:4px;margin-top:10px}
+#progress span{flex:1;height:4px;background:#373d40;border-radius:4px}#progress .past{background:var(--lime)}
+#progress .active{background:var(--lime);animation:pulse 1.5s ease infinite}
+@keyframes pulse{50%{opacity:.3}}
+body[data-page=sketch] video, body[data-page=solo] video{max-height:min(53vh,566px)}
+#model{flex-shrink:0}#current{min-width:0}
+.stage{position:relative}.stage:has(video:not([src])){display:none}
+@media(min-width:831px) and (max-height:955px){
+ body[data-page=sketch] header{height:64px;margin-bottom:14px}
+ #sketchPanel{padding-block:16px}#sketchPanel .line{margin:11px 0}
+ #drop{grid-template-columns:90px 1fr;padding:9px;margin-top:9px}
+ #drop img{width:90px;height:106px}#fileName{margin-top:4px}
+ #casting{margin-top:7px}#shortIdea{margin-top:8px}
+ .voicebox{margin-top:8px}
+}
+@media(max-width:520px){#drop{grid-template-columns:81px 1fr;gap:11px}#drop img{width:81px;height:103px}.voicebox{grid-template-columns:1fr}.timbre small{display:inline}#quick{gap:6px}#quick .toolbar{gap:5px}#indicator{font-size:12px}.panel{padding:14px}#modes button{font-size:13px}}
+#teamBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+#teamBar button{font-size:13px;padding:6px 10px}
+#teamToggle{display:flex;gap:6px;align-items:center;margin-right:auto;padding-left:0!important}
+#teamToggle:before{content:"▸"}#teamToggle[aria-expanded=true]:before{content:"▾"}
+#useRed{display:flex;align-items:center;gap:7px;background:#30252a;color:#ffdfe5;border-color:#5d4048;padding:3px 10px 3px 5px!important}
+#useRed img{height:24px;width:24px;object-fit:cover;object-position:50% 0;border-radius:50%}
+#addPerson{background:#23321f;color:var(--lime);border-color:#465c3e}
+#teamEditor{margin:9px 0 0;padding:10px 12px;background:#131618;border:1px solid var(--line);border-radius:11px}
+.roleLine{display:grid;grid-template-columns:38px 50px minmax(82px,1fr) minmax(106px,1fr) 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.roleLine:last-child{border-bottom:none}
+.roleLine .portrait{width:38px;height:46px;object-fit:cover;object-position:center 10%;border-radius:6px;background:#272b30}
+.roleLine strong{font-size:14px;color:var(--lime);line-height:1.35}
+.roleLine strong small{display:block;font-weight:400;font-size:11px}
+.roleLine select{padding:7px 4px;min-width:0;width:100%;font-size:13px}
+.roleLine .link{padding:4px 2px;font-size:12px}
+.roleLine .removeRole{color:#dfabb0}
+.roleLine .source{min-width:0;display:flex;gap:6px;align-items:center}
+.roleLine .filename{grid-column:3/-1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roleLine.over{outline:1px dashed var(--lime)}
+#teamHelp{display:block;line-height:1.55;margin-top:6px}
+#castRows b[data-who=C]{color:#ffc8ea;background:#432e3b}
+#castRows b[data-who=D]{color:#a8eac3;background:#18392f}
+@media(max-width:585px),(min-width:831px) and (max-width:1100px){
+ .roleLine{grid-template-columns:38px 42px 1fr 34px;gap:5px 7px}
+ .roleLine .portrait,.roleLine strong{grid-row:1/3}
+ .roleLine .source,.roleLine .timbreChoice{grid-column:3}
+ .roleLine .removeRole{grid-column:4;grid-row:1/3}
+ #teamBar{gap:4px}#teamBar button{padding:5px 6px;font-size:12px}
+}
+#presets{margin:0 0 15px;gap:5px}
+#presets button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;line-height:1.45;padding:9px 4px;font-size:13px}
+#presets button[aria-pressed=true]{background:#293324;border-color:#515f43}
+#presets svg{flex:none}
+#cafePanel .row{flex-wrap:wrap;gap:5px 8px}
+.pairActions{display:flex;align-items:center;gap:8px}
+.pairActions .link{padding:4px 0}
+#resetPair{color:var(--muted)}
+#pairGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:11px 0 7px}
+.seat{--color:#ffda71;display:grid;grid-template-columns:77px minmax(0,1fr);align-items:center;gap:9px 12px;padding:10px;border-radius:12px;background:#14171a;border:1px solid #393e42;min-width:0}
+.seat[data-id=B]{--color:#95e1ff}
+.seat.over,.seat:focus-within{border-color:var(--color)}
+.seat.over{background:#232c30}
+.seatIntro{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+.seatIntro b{display:grid;place-items:center;border-radius:6px;width:23px;height:23px;font:700 14px/1 Consolas;background:var(--color);color:#172029}
+.seatInfo{min-width:0}
+.seatName{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#aab0b7;font-size:12px;margin:5px 0 8px}
+.seatPick{position:relative;border-radius:8px;overflow:hidden;padding:0;width:100%;height:105px;background:#21262b;border:1px dashed #51585e;line-height:1}
+.seatPick:enabled:hover{border-color:var(--color)}
+.seatPick img{display:block;height:100%;width:100%;object-fit:cover;object-position:center 14%}
+.seatPick:has(img[src]){border-style:solid}
+.pickLabel{position:absolute;inset:auto 0 0;color:#fff;font-weight:500;background:linear-gradient(transparent,#000c);padding:16px 0 7px;font-size:12px}
+.seatPick:not(:has(img[src])):before{content:"＋";font:24px/1 sans-serif;color:var(--color)}
+.seat select{padding:7px 5px;font-size:13px;width:100%;min-width:0}
+#pairHint{display:block;font-size:12px;line-height:1.6}
+#renderNote{text-wrap:balance}
+#sketchPanel.cafe .voicebox{grid-template-columns:1.2fr 1fr 85px}
+#sketchPanel.cafe #castNote{font-size:12px}
+#sketchPanel.cafe .timbre{gap:7px}
+.cafe #shortIdea{min-height:108px}
+#pairError{display:block;margin-top:5px}
+@media(max-width:525px),(min-width:831px) and (max-width:1140px){
+ .seat{grid-template-columns:1fr;gap:8px;padding:9px}
+ .seatPick{height:111px}
+ .seatPick img{object-fit:contain}
+ .seatIntro{justify-content:center}.seatName{text-align:center;margin:3px 0 5px}
+ #pairGrid{gap:8px}
+ #sketchPanel.cafe .voicebox{grid-template-columns:1fr 1fr;gap:8px}
+ #sketchPanel.cafe .timbre{grid-column:1/-1}
+ #presets button{font-size:12px}
+}
+@media(max-width:370px){#presets svg{display:none}#pairGrid{gap:5px}.seat{padding:7px}}
+</style>
+</head>
+<body data-page="sketch"><main>
+<header><h1><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#c6ef84"/><path d="M9 10h18M9 26h18M15 14v8l7-4z" stroke="#14200d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>光帧 <span>本地视频工作台</span></h1>
+<span class="pill" id="indicator">本机运行</span></header>
+<section><article>
+<nav id="modes" aria-label="创作方式"><button data-page="sketch" aria-pressed="true">一键短剧</button><button data-page="board" aria-pressed="false">分镜创作</button><button data-page="solo" aria-pressed="false">照片演唱</button></nav>
+<div class="panel" id="sketchPanel">
+<nav id="presets" aria-label="短剧模板">
+<button id="cafeTemplate" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM14 8h1.8a2.1 2.1 0 0 1 0 4H14M2 17h15M6 2v2m4-2v2"/></svg>咖啡厅双人同框</button>
+<button id="freeTemplate" aria-pressed="false">自由编排</button>
+</nav>
+<div id="cafePanel">
+<div class="row"><h2><i>01</i>照片与音色</h2><div class="pairActions"><button id="resetPair" class="link" hidden>用默认照片</button><button class="link" id="uploadPair">一起选两张</button></div></div>
+<input id="pairUpload" type="file" hidden multiple accept="image/png,image/jpeg,image/webp">
+<div id="pairGrid">
+<div class="seat" data-id="A">
+<button class="seatPick" aria-label="上传 A 左侧照片"><img alt="" hidden><span class="pickLabel">上传照片</span></button>
+<input type="file" hidden accept="image/png,image/jpeg,image/webp">
+<div class="seatInfo"><div class="seatIntro"><b>A</b>左侧</div><span class="seatName"></span><select aria-label="A 左侧音色"></select></div>
+</div>
+<div class="seat" data-id="B">
+<button class="seatPick" aria-label="上传 B 右侧照片"><img alt="" hidden><span class="pickLabel">上传照片</span></button>
+<input type="file" hidden accept="image/png,image/jpeg,image/webp">
+<div class="seatInfo"><div class="seatIntro"><b>B</b>右侧</div><span class="seatName"></span><select aria-label="B 右侧音色"></select></div>
+</div>
+</div>
+<small id="pairHint">各选一张正脸照，或一次拖入两张。支持 JPG、PNG、WebP，每张限 16 MB。</small>
+<small id="pairError" class="amber" role="alert" hidden></small>
+</div>
+<div id="freePanel" hidden>
+<div class="row"><h2><i>01</i>选择主角</h2><button class="link" id="useSaved" hidden>换回原照片</button></div>
+<input id="photo" type="file" hidden accept="image/png,image/jpeg,image/webp">
+<button id="drop" aria-label="选择人像照片">
+<img id="face" hidden alt="当前人像照片">
+<span><strong id="photoLabel">点击或拖入照片</strong><small>单人正脸，嘴部无遮挡</small><small>JPG、PNG、WebP · 最大 16 MB</small><small id="fileName"></small></span>
+</button>
+<div id="team">
+<div id="teamBar">
+<button class="link" id="teamToggle" aria-controls="teamEditor" aria-expanded="false">角色与配音 · 2 人</button>
+<button id="useRed" hidden><img alt="">换成红裙搭档</button>
+<button id="addPerson">＋ 加一人</button>
+</div>
+<div id="teamEditor" hidden>
+<small>同框时从左到右排列 · 每位搭档可以单独上传一张正脸照</small>
+<div id="teamList"></div>
+<small id="teamHelp"></small>
+</div>
+</div>
+</div>
+<div class="line"></div>
+<div class="row"><h2><i>02</i><span id="ideaLabel">输入段子</span></h2><button class="link" id="ideaSample">填入示例</button></div>
+<nav id="casting" aria-label="表演方式" hidden>
+<button data-cast="solo" aria-pressed="false">单人短剧</button>
+<button data-cast="reveal" aria-pressed="true">双人收尾</button>
+<button data-cast="duo" aria-pressed="false">全程同框</button>
+</nav>
+<textarea id="shortIdea" rows="3" aria-label="短剧想法" maxlength="800" placeholder="我刚跟橘猫说要减肥，它就把蛋糕推到我面前。我俩盯着蛋糕，谁也没动。"></textarea>
+<div class="row"><small id="castNote"></small><small id="countIdea">0 / 800</small></div>
+<small class="amber" id="castError" role="status" hidden></small>
+<details id="castPlan" hidden><summary id="castSummary"></summary><div id="castRows"></div></details>
+<details class="briefHelp" id="soloHelp" hidden><summary>也可以自己指定台词</summary>
+<p>可以指定开场两句和最后一句，建议每句 6 至 10 字。结尾字幕也会由主角说出来。中间的台词自动补全，过长时会改写。</p>
+<p>台词“我寻思练练胳膊。”“老铁们，瞅瞅咱这重量！”结尾字幕“练的是咬合力”</p></details>
+<div class="line"></div>
+<div class="row"><h2><i>03</i>配音与剪辑</h2><small>全片对白 · 9∶16 竖屏</small></div>
+<div class="voicebox">
+<div class="timbre"><svg width="27" height="28" viewBox="0 0 26 28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M3 11v6M8 7v14M13 3v22M18 8v12M23 12v4"/></svg><span><b id="voiceLabel">我的音色</b><small id="voiceDetail">本机 AI 合成</small></span><button id="listen" title="试听我的音色的固定样本">试听 6 秒</button><audio hidden id="audioSample" preload="none"></audio></div>
+<label>方言<select id="accent"><option value="beijing">北京话</option><option value="sichuan">四川话</option><option value="dongbei">东北口语（试验）</option></select></label>
+<label>时长（秒）<input type="number" id="duration" min="6" max="30" step="1" inputmode="numeric" placeholder="自动" title="6 至 30 秒，留空自动匹配内容"></label>
+</div>
+<small id="accentNote"></small>
+<button class="primary" id="makeSketch"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.4a1 1 0 0 1 1.5-.85l10.4 6.6a1 1 0 0 1 0 1.7l-10.4 6.6A1 1 0 0 1 4 15.6z"/></svg>一键生成短视频</button>
+<small class="localNote" id="renderNote">6–30 秒，留空自动选择时长 · MiniMax H3 本地生成</small>
+</div>
+<div class="panel solo" id="soloPanel" hidden>
+<img id="singerImage" hidden alt="本地演唱照片">
+<div><h2>照片对口型</h2>
+<small id="singHint">MiniMax H3 · 竖屏 4∶5 · 保留清唱原声</small>
+<input id="vocal" type="file" accept="audio/*,video/mp4,video/quicktime,.m4a,.flac,.wav,.mp3" aria-label="选择清唱录音">
+<small>仅在本机处理，最长取 10 秒，文件限 64 MB。</small>
+<div class="row"><label>起点（秒）<input type="number" id="offset" min="0" max="3600" step="0.1" value="0"></label>
+<button id="sing" class="primary">生成演唱视频</button></div></div></div>
+<div id="boardPanel" hidden>
+<div class="panel">
+<div class="row"><h2><i>01</i>写下创意</h2><button class="link" id="sample">填入纸船示例</button></div>
+<textarea id="idea" aria-label="创意" maxlength="3000" placeholder="描述场景、动作和声音，也可以写下人物的原话。"></textarea>
+<div class="options">
+<label>画幅<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
+<label>计划镜头数<input type="number" id="count" min="1" max="8" step="1" value="1"></label>
+<label>每镜秒数<input type="number" min="4" max="10" id="seconds" step="1" value="4"></label>
+</div>
+<div class="row"><small>Qwen3-VL 8B · 本机 Ollama</small><button id="plan">生成分镜 ↘</button></div>
+</div>
+<div class="panel"><div class="row"><h2><i>02</i>编辑分镜</h2><button id="add" class="link">＋ 添加一镜</button></div>
+<p class="muted" style="margin-top:7px">可跳过自动分镜，直接填写提示词。字幕随成片单独保存。</p>
+<div id="cards"></div>
+<div class="line"></div><div class="toolbar"><button id="export">导出分镜</button><button id="import">导入分镜</button><input type="file" accept=".json" id="file" hidden></div></div>
+</div></article><aside>
+<div class="panel" id="boardRun" hidden><div class="row"><h2><i>03</i>选择生成方式</h2><small id="total"></small></div>
+<nav><button id="local" aria-pressed="true">LTX-2.5 · 本地</button><button id="meta" aria-pressed="false">Muse Video 2 · 云端</button></nav>
+<div id="localInfo"><p class="muted" id="shape"></p><p id="missing" class="amber"></p></div>
+<div id="metaInfo" hidden><p class="amber">Meta 官方 API · 720p 有声 · 每秒约 0.08 美元</p>
+<p class="muted">仅发送每镜提示词、时长和画幅等生成参数。每镜独立生成。Meta 会保存输入和生成结果。</p>
+<label>Meta Model API 密钥<input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="仅本次提交使用"></label></div>
+<button id="run" class="primary">在本机生成视频</button>
+</div>
+<div class="panel" id="statusBox" hidden><div role="status" id="msg"></div><div id="progress" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="panel"><div class="row"><h2 id="current">成片预览</h2><small id="model"></small></div>
+<div class="stage"><video id="preview" controls playsinline preload="metadata" aria-label="成片预览"></video></div>
+<div id="shortLines" hidden></div>
+<div class="row" id="quick"><small id="dest"></small><div class="toolbar"><a download id="mp4">MP4 ↓</a><a download id="srt">SRT ↓</a><a download id="json">分镜 ↓</a></div></div>
+<div class="line"></div>
+<label>最近项目<select id="history"></select></label>
+<div class="toolbar" id="back"><button id="load">载入该分镜</button><button id="resume" hidden>继续原任务</button></div>
+</div>
+</aside></section>
+<footer><span>生成文件保存在工作台目录下的 outputs 文件夹。</span><span>本地生成不会自动切换到云端。</span><button id="quit" class="link">关闭本机服务</button></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), token="__TOKEN__";
+let mode="local", data, busy=false, current=null, photo=null, faceURL="";
+function tell(text,error=false){
+ $("statusBox").hidden=!text;$("msg").textContent=text;$("msg").className=error?"err":busy?"work":"";
+ const n=busy&&/^([1-7])\/7/.exec(text);
+ $("progress").hidden=!n;
+ if(n)[...$("progress").children].forEach((el,i)=>el.className=i+1<+n[1]?"past":i+1===+n[1]?"active":"");
+}
+function page(name){
+ document.body.dataset.page=name;
+ for(const el of document.querySelectorAll("#modes button")){
+   const on=el.dataset.page===name;
+   el.setAttribute("aria-pressed",String(on));$(el.dataset.page+"Panel").hidden=!on;
+ }
+ $("boardRun").hidden=name!=="board";
+ if(name!=="board")switchTo("local");
+}
+document.querySelectorAll("#modes button").forEach(el=>el.onclick=()=>page(el.dataset.page));
+function choose(file){
+ if(busy)return;
+ if(file&&(!file.size||file.size>16*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type))){
+   tell("请选择 16 MB 以内的 JPG、PNG 或 WebP 照片。",true);return;
+ }
+ if(faceURL)URL.revokeObjectURL(faceURL);
+ photo=file;faceURL=file?URL.createObjectURL(file):"";
+ $("face").hidden=!file&&!data?.saved_portrait;
+ if(file||data?.saved_portrait)$("face").src=faceURL||"/portrait.png";
+ else $("face").removeAttribute("src");
+ $("useSaved").hidden=!file||!data?.saved_portrait;
+ $("photoLabel").textContent=$("face").hidden?"点击或拖入照片":"点击更换或拖入照片";
+ $("fileName").textContent=file?file.name:data?.saved_portrait?"已选用默认人像":"";
+ $("photo").value="";
+ drawTeam();
+}
+$("drop").onclick=()=>$("photo").click();
+$("photo").onchange=()=>{if($("photo").files.length)choose($("photo").files[0])};
+$("drop").ondragover=e=>{e.preventDefault();if(!busy)$("drop").classList.add("over")};
+$("drop").ondragleave=()=>$("drop").classList.remove("over");
+$("drop").ondrop=e=>{
+ e.preventDefault();$("drop").classList.remove("over");
+ if(e.dataTransfer.files.length===1)choose(e.dataTransfer.files[0]);else tell("每次请选择一张人像。",true);
+};
+$("useSaved").onclick=()=>choose(null);
+let casting="reveal",previewTimer,revision=0;
+let inCafe=false;
+const drafts={cafe:{casting:"duo",text:"",accent:"beijing",duration:""},free:{casting:"reveal",text:"",accent:"beijing",duration:""}};
+const seats=Array.from(document.querySelectorAll("#pairGrid .seat"),(el,i)=>({
+ el,file:null,url:"",voice:i?"serena":"me",saved:i?"saved_guest":"saved_portrait",
+ path:i?"/guest/red.jpg":"/portrait.png",name:i?"红裙搭档":"默认人像"
+}));
+function pairProblem(message=""){
+ $("pairError").textContent=message;$("pairError").hidden=!message;
+}
+function paintPair(){
+ for(const p of seats){
+  const img=p.el.querySelector("img"),label=p.el.querySelector(".seatName"),select=p.el.querySelector("select");
+  const src=p.url||(data?.[p.saved]?p.path:"");
+  if(src)img.src=src;else img.removeAttribute("src");
+  img.hidden=!src;
+  p.el.querySelector(".pickLabel").textContent=src?"更换照片":"上传照片";
+  label.textContent=p.file?p.file.name:src?p.name:"待选择";
+  label.title=label.textContent;
+  select.replaceChildren();
+  for(const [value,text] of Object.entries(data?.cast_voices||{}))select.add(new Option(text,value));
+  select.value=p.voice;
+ }
+ $("resetPair").hidden=!seats.some(p=>p.file&&data?.[p.saved]);
+}
+function assignPhoto(p,file){
+ if(p.url)URL.revokeObjectURL(p.url);
+ p.file=file;p.url=file?URL.createObjectURL(file):"";
+}
+function pickPair(files,seat){
+ if(busy||!files.length)return;
+ const targets=files.length===2?seats:(seat&&files.length===1?[seat]:[]);
+ if(!targets.length){pairProblem("请选择两张照片，或点 A、B 的照片分别上传。");return}
+ if(files.some(f=>!f.size||f.size>16*1024*1024||!["image/png","image/jpeg","image/webp"].includes(f.type))){
+  pairProblem("请选择 16 MB 以内的 JPG、PNG 或 WebP 单人照片。");return;
+ }
+ targets.forEach((p,i)=>assignPhoto(p,files[i]));
+ pairProblem();paintPair();
+}
+for(const p of seats){
+ const picker=p.el.querySelector("input"),voice=p.el.querySelector("select");
+ p.el.querySelector("button").onclick=()=>picker.click();
+ picker.onchange=()=>{pickPair(Array.from(picker.files),p);picker.value=""};
+ voice.onchange=()=>{p.voice=voice.value;$("accent").onchange();previewCast()};
+ p.el.ondragover=e=>{e.preventDefault();if(!busy)p.el.classList.add("over")};
+ p.el.ondragleave=()=>p.el.classList.remove("over");
+ p.el.ondrop=e=>{e.preventDefault();p.el.classList.remove("over");pickPair(Array.from(e.dataTransfer.files),p)};
+}
+$("uploadPair").onclick=()=>$("pairUpload").click();
+$("pairUpload").onchange=e=>{pickPair(Array.from(e.target.files));e.target.value=""};
+$("resetPair").onclick=()=>{
+ seats.forEach(p=>{if(data?.[p.saved])assignPhoto(p,null)});
+ pairProblem();paintPair();
+};
+function template(cafe){
+ if(inCafe!==cafe){
+  drafts[inCafe?"cafe":"free"]={casting,text:shortBox.value,accent:$("accent").value,duration:$("duration").value};
+  const next=drafts[cafe?"cafe":"free"];
+  shortBox.value=next.text;$("accent").value=next.accent;$("duration").value=next.duration;
+  casting=next.casting;
+ }
+ inCafe=cafe;
+ $("sketchPanel").classList.toggle("cafe",cafe);
+ $("cafeTemplate").setAttribute("aria-pressed",String(cafe));
+ $("freeTemplate").setAttribute("aria-pressed",String(!cafe));
+ $("freePanel").hidden=cafe;$("cafePanel").hidden=!cafe;$("casting").hidden=cafe;
+ $("castPlan").open=false;
+ if(cafe)paintPair();
+ setCast(cafe?"duo":casting);
+}
+function selectTemplate(cafe){
+ history.replaceState(null,"",cafe?"#cafe":"#free");
+ template(cafe);
+}
+$("cafeTemplate").onclick=()=>selectTemplate(true);
+$("freeTemplate").onclick=()=>selectTemplate(false);
+window.addEventListener("hashchange",()=>{if(!busy&&data){page("sketch");template(location.hash!=="#free")}});
+const letters="ABCD", positions={2:["左","右"],3:["左","中","右"],4:["左","左中","右中","右"]};
+const peopleName=n=>({2:"双人",3:"三人",4:"四人"})[n];
+const crew=[{source:"lead",voice:"me"},{source:"lead",voice:"me"}];
+const teamData=()=>inCafe?[{source:"lead",voice:seats[0].voice},{source:seats[1].file||!data?.saved_guest?"upload":"red",voice:seats[1].voice}]:crew.map(({source,voice})=>({source,voice}));
+const isTwin=()=>crew.length===2&&crew.every(p=>p.source==="lead"&&p.voice==="me");
+const groupName=(mode,n)=>mode==="reveal"?peopleName(n)+"收尾":n===2?"全程同框":peopleName(n)+"全程同框";
+function expandTeam(show){
+ $("teamToggle").setAttribute("aria-expanded",String(show));
+ $("teamEditor").hidden=!show;
+}
+function updateCrew(){
+ drawTeam();expandTeam(true);setCast(casting);
+}
+function rolePhoto(person,file){
+ if(busy||!file)return;
+ if(!file.size||file.size>16*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){
+   tell("请选择 16 MB 以内的 JPG、PNG 或 WebP 单人照。",true);return;
+ }
+ if(person.url)URL.revokeObjectURL(person.url);
+ if(person.source==="lead"&&person.voice==="me")person.voice="host";
+ person.source="upload";person.file=file;person.url=URL.createObjectURL(file);updateCrew();
+}
+function drawTeam(){
+ const n=crew.length,available=data?.saved_guest;
+ $("teamToggle").textContent="角色与配音 · "+n+" 人";
+ $("useRed").hidden=!available||crew[1].source!=="lead"||crew.some(p=>p.source==="red");
+ if(available&&!$("useRed").firstChild.hasAttribute("src"))$("useRed").firstChild.src="/guest/red.jpg";
+ $("addPerson").hidden=n===4;
+ $("teamHelp").textContent=(n===4?"已选满 4 人。":"最多 4 人。")+"可将照片拖到对应行。换照片后请检查音色。";
+ const list=$("teamList");list.replaceChildren();
+ for(const [i,p] of crew.entries()){
+  const id=letters[i],row=document.createElement("div");
+  row.className="roleLine";
+  row.innerHTML='<img class="portrait" alt=""><strong></strong><div class="source"></div><select class="timbreChoice"></select>';
+  const pic=row.querySelector("img"),title=row.querySelector("strong"),source=row.querySelector(".source"),voice=row.querySelector("select");
+  title.textContent=id;
+  const place=document.createElement("small");place.textContent=positions[n][i];title.append(place);
+  const url=p.source==="red"?"/guest/red.jpg":p.source==="lead"?(faceURL||(data?.saved_portrait?"/portrait.png":"")):p.url;
+  if(url){pic.src=url;pic.alt="角色 "+id+" 人像"}
+  if(!i){
+    const label=document.createElement("small");label.textContent="主角照片";source.append(label);
+  }else{
+    const sel=document.createElement("select"),file=document.createElement("input"),pick=document.createElement("button");
+    sel.setAttribute("aria-label","角色 "+id+" 的照片");
+    sel.add(new Option("同主角","lead"));
+    if(available)sel.add(new Option("红裙搭档","red"));
+    if(p.file||p.source==="upload")sel.add(new Option(p.file?"已上传":"待上传","upload"));
+    sel.value=p.source;
+    sel.onchange=()=>{p.source=sel.value;p.voice=p.source==="red"?"serena":p.source==="lead"?"me":"host";updateCrew()};
+    file.type="file";file.hidden=true;file.accept=$("photo").accept;
+    file.onchange=()=>rolePhoto(p,file.files[0]);
+    pick.className="link";pick.textContent=p.file&&p.source==="upload"?"换图":"上传";
+    pick.setAttribute("aria-label","上传角色 "+id+" 的照片");pick.onclick=()=>file.click();
+    source.append(sel,file,pick);
+    row.ondragover=e=>{e.preventDefault();if(!busy)row.classList.add("over")};
+    row.ondragleave=()=>row.classList.remove("over");
+    row.ondrop=e=>{e.preventDefault();row.classList.remove("over");
+     if(e.dataTransfer.files.length===1)rolePhoto(p,e.dataTransfer.files[0]);else tell("每个角色请选择一张照片。",true)};
+    if(n>2){
+     const del=document.createElement("button");del.className="link removeRole";del.textContent="移除";
+     del.setAttribute("aria-label","移除角色 "+id);
+     del.onclick=()=>{if(p.url)URL.revokeObjectURL(p.url);crew.splice(i,1);updateCrew()};row.append(del);
+    }
+    if(p.source==="upload"){
+      const name=document.createElement("small");name.className="filename";
+      name.textContent=p.file?p.file.name:"上传单人照片，或改选同主角";row.append(name);
+    }
+  }
+  voice.setAttribute("aria-label","角色 "+id+" 的音色");
+  for(const [key,label] of Object.entries(data?.cast_voices||{me:"我的音色"}))voice.add(new Option(label,key));
+  voice.value=p.voice;voice.onchange=()=>{p.voice=voice.value;setCast(casting)};
+  list.append(row);
+ }
+}
+$("teamToggle").onclick=()=>expandTeam($("teamEditor").hidden);
+$("useRed").onclick=()=>{Object.assign(crew[1],{source:"red",voice:"serena"});updateCrew()};
+$("addPerson").onclick=()=>{
+ if(crew.length>=4)return;
+ const useGuest=data?.saved_guest&&!crew.some(p=>p.source==="red");
+ crew.push(useGuest?{source:"red",voice:"serena"}:{source:"upload",voice:crew.length===2?"host":"vivian"});
+ updateCrew();
+};
+const shortBox=$("shortIdea"),soloHint=shortBox.placeholder;
+const sampleDuet="左：您见过照片儿加班儿吗？\n右：您不是来接班的吗？\n合：得，又得加班儿了！";
+const sampleReveal="《我就一张照片儿，招谁惹谁了？》\n您见过照片儿加班儿吗？\n我一张照片儿，愣让他给熬出黑眼圈儿来了！\n昨儿让我唱歌儿，今儿让我说四川话。\n我这儿刚学会“你瞅啥”，他又来一句……\n这也不好笑啊，你还是说北京话吧！\n嘿！我说您这么有能耐，您自个儿来呀！\n嘿，您猜怎么着？\n他还真掏出手机，冲自个儿又拍了一张！\n左：哟，哥们儿，您来接我班儿的？\n右：接什么班儿啊？往那边儿挪挪，咱俩说相声！\n合：得，改群口了……";
+function previewCast(){
+ const id=++revision,idea=shortBox.value.trim();
+ clearTimeout(previewTimer);
+ $("countIdea").textContent=shortBox.value.length+" / 800";
+ $("castPlan").hidden=true;$("castError").hidden=true;$("castError").textContent="";
+ $("duration").placeholder="自动";
+ if(!idea||casting==="solo")return;
+ previewTimer=setTimeout(async()=>{
+  try{
+   const cast=teamData();
+   const p=await get("/duet-plan",{idea,casting,cast,template:inCafe?"cafe":"",duration:$("duration").value||"auto"});
+   if(id!==revision)return;
+   const rows=$("castRows"),n=cast.length;
+   rows.replaceChildren();
+   for(const turn of p.turns){
+    const who=document.createElement("b"),text=document.createElement("span");
+    const all=turn.role.length===n;
+    who.dataset.who=all?"AB":turn.role;
+    who.textContent=turn.duo?(all?"合":turn.role.length===1?turn.role+" · "+positions[n][letters.indexOf(turn.role)]:turn.role):"独 · A";
+    who.title=Array.from(turn.role,id=>data.cast_voices[cast[letters.indexOf(id)].voice]).join(" / ");
+    if(inCafe&&!all)who.textContent=turn.role+" · "+who.title;
+    text.textContent=turn.text;rows.append(who,text);
+   }
+   $("duration").placeholder="自动 "+p.duration;
+   const quiet=Array.from(letters.slice(0,n)).filter(k=>!p.turns.some(t=>t.role.includes(k)));
+   $("castSummary").textContent=p.duration+" 秒 · "+(p.reveal?"第 "+p.reveal+" 秒同框":"全程同框")+" · 查看 "+p.turns.length+" 句分配"+(quiet.length?" · "+quiet.join("、")+" 只听":"");
+   $("castPlan").hidden=false;
+  }catch(e){if(id===revision){$("castError").textContent=e.message;$("castError").hidden=false}}
+ },180);
+}
+function setCast(next){
+ casting=next;
+ if(inCafe){
+  $("ideaLabel").textContent="输入段子";
+  $("ideaSample").textContent="填入《八千八》示例";
+  shortBox.setAttribute("aria-label","段子台词");
+  shortBox.placeholder="一行一句，默认 A 先说，也可以标明角色\nA：我终于存够了！\nB：买房的钱？\nA：打车去看房的钱。";
+  shortBox.rows=4;
+  $("castNote").textContent="A、B 轮流说，写“合”可齐声。括号内的动作不朗读。";
+  $("soloHelp").hidden=true;
+  $("renderNote").textContent="自动匹配 6–30 秒 · 全程同框 · 本地合成 · 仅限非商业使用";
+  $("makeSketch").lastChild.textContent="一键生成双人短剧";
+  $("accent").onchange();previewCast();return;
+ }
+ const solo=casting==="solo",n=crew.length,group=peopleName(n);
+ $("team").hidden=solo;
+ document.querySelector('[data-cast="reveal"]').textContent=group+"收尾";
+ for(const b of document.querySelectorAll("#casting button"))b.setAttribute("aria-pressed",String(b.dataset.cast===casting));
+ $("ideaLabel").textContent=solo?"写个想法":"输入段子";
+ $("ideaSample").textContent=solo?"填入橘猫示例":casting==="reveal"&&isTwin()?"填入照片加班示例":"填入"+group+"示例";
+ shortBox.setAttribute("aria-label",solo?"短剧想法":"段子台词");
+ shortBox.placeholder=solo?soloHint:"粘贴段子，一行一句，也能这样指定角色\n"+roleExample(n,false);
+ shortBox.rows=solo?3:4;
+ $("castNote").textContent=solo?"写下人物、场景和反转，光帧来编台词。":(casting==="reveal"?"开场可留一段独白。":n+" 人从头同框。")+"用 "+Array.from(letters.slice(0,n)).join("、")+" 指定角色，“合”代表所有人。";
+ $("soloHelp").hidden=!solo;
+ $("renderNote").textContent=solo?"6–30 秒，留空自动选择时长 · MiniMax H3 本地生成":"6–30 秒，留空按台词定时长 · 本地合成 · 仅限非商业使用";
+ $("makeSketch").lastChild.textContent=solo?"一键生成短视频":"一键生成"+group+"短剧";
+ $("accent").onchange();previewCast();
+}
+document.querySelectorAll("#casting button").forEach(el=>el.onclick=()=>setCast(el.dataset.cast));
+shortBox.oninput=previewCast;$("duration").oninput=previewCast;
+function roleExample(n,intro){
+ const lines=["A：您上班图什么？","B：图个下班儿。","C：我图个双休。","D：我就图个准点儿。"];
+ return (intro?"今儿公司让我们聊聊理想。\n":"")+lines.slice(0,n).join("\n")+"\n合：得，又加班儿了！";
+}
+$("ideaSample").onclick=()=>{
+ if(inCafe){
+  shortBox.value=data.cafe_example;$("duration").value="";previewCast();shortBox.focus();
+  shortBox.setSelectionRange(0,0);shortBox.scrollTop=0;return;
+ }
+ $("shortIdea").value=casting!=="solo"&&!isTwin()?roleExample(crew.length,casting==="reveal"):casting==="reveal"?sampleReveal:casting==="duo"?sampleDuet:"客厅茶几边，我对橘猫发誓今天开始减肥，它却一爪子把草莓蛋糕推到我面前。我和它尴尬地对视。";
+ $("shortIdea").oninput();$("shortIdea").focus();
+};
+const audioSample=$("audioSample");
+function stopSample(){
+ audioSample.pause();$("listen").textContent="试听 6 秒";
+}
+audioSample.onended=stopSample;
+$("preview").onplay=stopSample;
+$("listen").onclick=async()=>{
+ if(!audioSample.paused){stopSample();return}
+ $("preview").pause();
+ audioSample.src="/sample/"+$("accent").value+".wav";
+ try{await audioSample.play();$("listen").textContent="停止试听"}catch(e){if(e.name!=="AbortError")tell("本机试听样本不可用。",true)}
+};
+$("accent").onchange=()=>{
+ stopSample();
+ const trial=$("accent").value==="dongbei";
+ const cast=teamData(),multi=casting!=="solo",personal=!multi||cast.some(p=>p.voice==="me");
+ $("voiceLabel").textContent=inCafe?"自然口型":multi&&!isTwin()?"分角色配音":"我的音色";
+ $("voiceDetail").textContent=inCafe?(personal?"试听我的音色":"双声轨驱动"):multi&&!isTwin()?(personal?"试听我的音色":"本机合成音色"):"本机 AI 合成";
+ $("listen").hidden=!personal||!data?.samples?.includes($("accent").value);
+ if(personal&&$("listen").hidden)$("voiceDetail").textContent=data?.has_reference?"已配置本地音色":"需要参考录音";
+ const synthetic=multi&&cast.some(p=>!["host","me"].includes(p.voice));
+ $("accentNote").textContent=(trial?"模拟东北口语，可能带京腔。":$("accent").selectedOptions[0].text+"配音。")+(!multi?"自动对口型、加字幕、配乐和音效。":(isTwin()?"两人都用我的音色，":"")+"分别对口型，自动加字幕和音效。")+(synthetic?"合成搭档的口音可能偏普通话。":"");
+ if(inCafe){
+  const female=cast.some(p=>["serena","vivian"].includes(p.voice));
+  $("accentNote").textContent="按各自的声音对齐两人的自然口型。"+(female?"同一角色的女声自动沿用本片音色。":"")+"自动添加分色字幕、音效和结尾定格。"+(trial?"东北口语可能带京腔。":synthetic?"合成搭档的口音可能偏普通话。":"");
+ }
+ if(personal&&!data?.has_reference)$("accentNote").textContent+=" 使用「我的音色」前，请配置参考录音或改选合成音色。";
+ $("accentNote").classList.toggle("amber",trial||personal&&!data?.has_reference);
+};
+$("makeSketch").onclick=async()=>{
+ if(busy)return;
+ const idea=$("shortIdea").value.trim();
+ if(inCafe){
+  const missing=seats.find(p=>!p.file&&!data?.[p.saved]);
+  if(missing){pairProblem("请先上传 "+missing.el.dataset.id+" 的单人照片。");missing.el.querySelector("button").focus();return}
+ }else if(!photo&&!data?.saved_portrait){tell("请先选择一张单人照片。",true);$("drop").focus();return}
+ if(!idea){tell(casting==="solo"?"请写下一个短剧想法。":"请先输入段子台词。",true);$("shortIdea").focus();return}
+ if(!inCafe&&casting!=="solo"){
+  const missing=crew.findIndex(p=>p.source==="upload"&&!p.file);
+  if(missing!==-1){expandTeam(true);tell("请先上传角色 "+letters[missing]+" 的照片，或改选已有照片。",true);return}
+ }
+ if(!$("duration").reportValidity()){tell("时长请填 6 到 30 的整数秒，或留空自动选择。",true);return}
+ const form=new FormData();
+ form.set("duration",$("duration").value||"auto");
+ form.set("idea",idea);form.set("dialect",$("accent").value);
+ form.set("casting",casting);
+ if(inCafe){
+  form.set("template","cafe");
+  form.set("cast",JSON.stringify(teamData()));
+  if(seats[1].file)form.set("photoB",seats[1].file,"portrait");
+ }else if(casting!=="solo"){
+  form.set("cast",JSON.stringify(teamData()));
+  crew.forEach((p,i)=>{if(p.source==="upload")form.set("photo"+letters[i],p.file,"portrait")});
+ }
+ const lead=inCafe?seats[0].file:photo;
+ if(lead)form.set("photo",lead,"portrait");else form.set("portrait","saved");
+ stopSample();lock(true);tell("正在把照片交给本机工作台…");
+ try{
+  const r=await fetch("/sketch",{method:"POST",headers:{"X-Studio":token},body:form});
+  if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||(r.status===403?"工作台已重新启动，请刷新后再试。":"请检查照片和想法。"));
+  await monitor();
+ }catch(e){fail(e)}
+};
+async function get(url,payload){
+ const opt=payload?{method:"POST",headers:{"Content-Type":"application/json","X-Studio":token},body:JSON.stringify(payload)}:{};
+ const r=await fetch(url,opt);if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||"工作台请求失败");
+ return r.json();
+}
+function read(){
+ return [...$("cards").children].map(el=>({title:el.querySelector(".title").value,prompt:el.querySelector("textarea").value,caption:el.querySelector(".caption").value}));
+}
+function show(shots){
+ $("cards").replaceChildren();
+ for(let i=0;i<shots.length;i++){
+ const s=shots[i],el=document.createElement("div");
+ el.innerHTML='<div class="row"><b></b><input class="title" aria-label="镜头标题" maxlength="100"><button class="link remove">移除</button></div><textarea aria-label="视频提示词" placeholder="描述这个镜头的内容、动作与声音" maxlength="4000"></textarea><input class="caption" aria-label="中文字幕" placeholder="可选字幕" maxlength="180">';
+ el.querySelector("b").textContent=String(i+1).padStart(2,"0");
+ el.querySelector(".title").value=s.title||"镜头 "+(i+1);
+ el.querySelector("textarea").value=s.prompt||"";
+ el.querySelector(".caption").value=s.caption||"";
+ el.querySelector("button").onclick=()=>{const a=read();a.splice(i,1);show(a.length?a:[{}])};
+ $("cards").append(el);
+ }
+ $("count").value=shots.length; update();
+}
+function config(){return {mode,seconds:Number($("seconds").value),ratio:$("ratio").value}}
+function update(){
+ const cloud=mode==="meta", cfg=config(), n=read().length, sec=cfg.seconds*n;
+ $("total").textContent=n+" 镜 · "+sec+" 秒";
+ $("indicator").textContent=cloud?"已选云端 · 按量付费":"本地模式";
+ $("indicator").classList.toggle("amber",cloud);
+ $("seconds").max=cloud?30:10;
+ $("shape").textContent="RTX 4090 · "+({"16:9":"576 × 324","9:16":"324 × 576","1:1":"448 × 448"})[cfg.ratio]+" · 24 fps · 有声 · 每镜 4 至 10 秒";
+ $("localInfo").hidden=cloud;$("metaInfo").hidden=!cloud;
+ $("local").setAttribute("aria-pressed",String(!cloud));$("meta").setAttribute("aria-pressed",String(cloud));
+ $("run").classList.toggle("remote",cloud);
+ $("run").textContent=cloud?"核对并提交 · 约 $"+(sec*.08).toFixed(2):"在本机生成视频";
+ $("add").hidden=n===8;
+}
+function switchTo(m){mode=m;if(m==="local")$("key").value="";update()}
+function valid(){
+ for(const id of ["count","seconds"]){if(!$(id).value||!$(id).reportValidity()){tell("请检查镜头数和每镜秒数。",true);return false}}
+ return true;
+}
+function lock(b){
+ busy=b;document.querySelectorAll("input,button,textarea,select").forEach(el=>el.disabled=b);
+}
+function view(p){
+ current=p;
+ if(!p)return;
+ const base="/files/"+p.id+"/";
+ $("current").textContent=p.shots[0].title;
+ $("model").textContent=p.mode==="sketch"?"H3 · "+(p.dialect_label||"四川话")+(p.casting&&p.casting!=="solo"?" · "+groupName(p.casting,p.people||2):""):p.mode==="meta"?"Muse Video 2":p.mode==="sing"?(p.synthetic?"H3 · AI 重新谱唱":"H3 · 清唱原声"):"本地 LTX-2.5";
+ if(p.template==="cafe")$("model").textContent=p.dialect_label+" · "+p.template_label+(p.native_timing?" · 自然口型":"");
+ $("load").hidden=["sing","sketch"].includes(p.mode);
+ $("dest").textContent=p.done?p.ratio+" · "+(p.total_seconds||p.seconds*p.shots.length)+" 秒":"未完成";
+ $("resume").hidden=p.done||busy||(p.mode==="sketch"&&!p.workflow);
+ $("shortLines").hidden=p.mode!=="sketch"||p.done||p.shots.length<2;
+ $("shortLines").textContent=p.shots.map(s=>s.caption).filter(Boolean).join("\n");
+ $("preview").parentNode.hidden=!p.done;
+ if(p.done){$("preview").src=base+"final.mp4"}else{$("preview").removeAttribute("src");$("preview").load()}
+ for(const [id,name] of [["mp4","final.mp4"],["srt","captions.srt"],["json","storyboard.json"]]){
+ $(id).href=base+name;$(id).download=p.id+"-"+name;
+ }
+ $("mp4").hidden=!p.done;$("srt").hidden=!p.captions;
+}
+async function refresh(id){
+ data=await get("/history");
+ $("singerImage").hidden=!data.saved_portrait;
+ if(data.saved_portrait)$("singerImage").src="/portrait.png";
+ $("singHint").textContent=data.saved_portrait?"MiniMax H3 · 竖屏 4∶5 · 保留清唱原声":"先把授权人像保存到 MuseStudio/.runtime/singer.png，再刷新页面。";
+ $("missing").textContent=data.local_missing.length?"本地缺少 "+data.local_missing.join("、"):"";
+ if(data.env_key)$("key").placeholder="已配置 MODEL_API_KEY，可留空";
+ const h=$("history");h.replaceChildren();
+ for(const p of data.history){h.add(new Option((p.done?"":"[未完成] ")+p.id.slice(4,13)+" · "+p.shots[0].title+" · "+(p.dialect_label||(p.mode==="meta"?"Muse":["sing","sketch"].includes(p.mode)?"H3":"LTX")),p.id))}
+ if(id&&data.history.some(p=>p.id===id))h.value=id;
+ view(data.history.find(p=>p.id===h.value));
+}
+async function monitor(){
+ const state=await get("/status");
+ lock(state.busy);tell(state.message,!!state.error);
+ if(state.busy){
+  if(state.project&&/^[2-7]\/7/.test(state.message)&&(current?.id!==state.project||(current.workflow!=="duet-v1"&&current.shots.length<2)))await refresh(state.project);
+  if(current?.id===state.project)$("resume").hidden=true;
+  setTimeout(()=>monitor().catch(fail),1200);return
+ }
+ if(state.plan)show(state.plan);
+ if(state.video||state.error)await refresh(state.video?.id||state.project);
+}
+function fail(e){lock(false);tell(e.message,true)}
+async function submit(kind,payload){
+ if(busy)return;
+ lock(true);tell("正在准备任务…");
+ try{await get("/"+kind,payload);await monitor()}catch(e){fail(e)}
+}
+function render(retry=false){
+ if(retry&&current?.mode==="sketch"){page("sketch");submit("render",{resume:current.id});return}
+ if(!retry&&!valid())return;
+ const spec=retry?current:{...config(),shots:read()};
+ if(spec.shots.some(s=>!s.prompt.trim())){tell("请补全每个镜头的提示词。",true);return}
+ const payload=retry?{resume:spec.id}:spec;
+ if(spec.mode==="meta"){
+ if(mode!=="meta"){tell("该任务使用 Muse Video 2，请先选择云端模式。",true);return}
+ const key=$("key").value.trim();if(!key&&!data.env_key){tell("请在本机输入 Meta 密钥。",true);return}
+ const seconds=spec.shots.length*spec.seconds,cents=seconds*8;
+ if(!confirm("将向 Meta 提交 "+spec.shots.length+" 个镜头的提示词，共 "+seconds+" 秒，按每秒 0.08 美元估算约 $"+(cents/100).toFixed(2)+"。"+(retry?"已受理的镜头将复用任务编号。":"")+"实际金额以 Meta 账单为准。确认继续？"))return;
+ payload.confirmed_cents=cents;payload.key=key;$("key").value="";
+ }
+ submit("render",payload);
+}
+$("sing").onclick=async()=>{
+ if(busy)return;
+ if(!data?.saved_portrait){tell("请先配置演唱人像，再刷新页面。",true);return}
+ const file=$("vocal").files[0];
+ if(!file){tell("请先选择你的清唱录音。",true);$("vocal").focus();return}
+ if(!file.size||file.size>64*1024*1024){tell("请选择 64 MB 以内的清唱录音。",true);return}
+ if(!$("offset").reportValidity())return;
+ switchTo("local");lock(true);tell("正在读取本机清唱录音…");
+ try{
+ const r=await fetch("/sing?start="+encodeURIComponent($("offset").value||"0"),{
+ method:"POST",headers:{"Content-Type":"application/octet-stream","X-Studio":token},body:file});
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||(r.status===403?"工作台已重新启动，请刷新页面后再试。":"无法读取文件，请重试。"));
+ await monitor()
+ }catch(e){fail(e)}
+};
+$("run").onclick=()=>render();$("resume").onclick=()=>render(true);
+$("quit").onclick=async()=>{try{await get("/quit",{});lock(true);$("indicator").textContent="服务已关闭";busy=false;tell("已关闭本机服务。双击 Start.cmd 可重新启动。")}catch(e){fail(e)}};
+$("local").onclick=()=>switchTo("local");$("meta").onclick=()=>switchTo("meta");
+$("ratio").onchange=$("seconds").oninput=update;
+$("sample").onclick=()=>{$("idea").value=data.idea;show(data.example)};
+$("plan").onclick=()=>{if(valid())submit("plan",{...config(),idea:$("idea").value,count:Number($("count").value)})};
+$("add").onclick=()=>{const a=read();if(a.length<8)show([...a,{}])};
+$("history").onchange=()=>view(data.history.find(p=>p.id===$("history").value));
+$("load").onclick=()=>{if(current){page("board");$("ratio").value=current.ratio;$("seconds").value=current.seconds;show(current.shots);tell("已载入分镜。生成方式保持原设置。")}};
+$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(read(),null,2)],{type:"application/json"}));a.download="storyboard.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async()=>{try{
+ const f=$("file").files[0];if(!f)return;if(f.size>200000)throw Error();
+ const a=JSON.parse(await f.text());if(!Array.isArray(a)||!a.length||a.length>8||a.some(s=>typeof s?.prompt!=="string"))throw Error();
+ show(a);tell("分镜已导入")}catch{tell("请导入工作台导出的分镜 JSON 文件。",true)}finally{$("file").value=""}};
+lock(true);
+(async()=>{await refresh();lock(false);choose(null);template(location.hash!=="#free");$("idea").value=data.idea;show(data.example);const s=await get("/status");if(s.busy||s.error)await monitor()})().catch(fail);
+</script>
+</body></html>
